@@ -1,27 +1,29 @@
 id = "building_generator"
 kind = "native-mod"
 name = "Building Generator"
-summary = "Bilingual (EN/RU) procedural architecture mod for Creative & Fair-Play Survival servers: 1:1 inventory/Ender Chest cost, anti-dupe BGH2 Undo/Redo, server TOML config, 4-tab F8 UI with 1s tooltips, live 3D hologram, Living Interiors 2.0, style-tied roads, 73 themes, 88 presets."
+summary = "Client-only stealth (v0.8.0, invisible on servers) & bilingual (EN/RU) procedural architecture previewer: PIN 3D hologram with 5-step Undo/Redo, Survival BOM check, client biome & roads, 1s tooltips, 73 themes, 88 presets (v0.7.5 server edition also kept)."
 description = """
-**Building Generator** (`v0.7.5`) is an MIT-licensed procedural architecture generator for **Horizon** (Minecraft: Java Edition `26.3`, Horizon Native Mod API `0.2`) built for both **Creative Architects** and **Fair-Play Survival Multiplayer Servers**.
+**Building Generator** (`v0.8.0`) is an MIT-licensed bilingual (**English / Russian**) procedural architecture native mod for **Horizon** (Minecraft: Java Edition `26.3`, Horizon Native Mod API `0.2`).
 
-Generate detailed multi-room houses, castles, temples, monumental landmarks, bridges, airship docks, **Multi-Level Dungeons & Mineshafts**, **Rural Estate & Farm Compounds**, **Engineering / Agricultural / Decor** structures, and entire terrain-following walled cities from English or Russian text prompts, noise seeds, or the built-in **88-structure catalog** across **14 Categories**. Full **English (default) & Russian** localization with an in-game **`Lang: EN` / `Язык: RU`** toggle button in the GUI header.
+As of **v0.8.0 (Client-Only Stealth Edition)**, the mod runs **100% locally on the client** (`side = "client"`, zero `payload_handlers`), so Horizon never sends it in `horizon:mod_list` or `horizon:payloads` — letting you safely join any multiplayer Survival or Creative server to project, rotate, slice, and budget 3D building & road schematics in the world without server detection. *(Need automatic server-side block placement & Ender Chest withdrawal? Select **v0.7.5** in the versions list.)*
+
+Generate and inspect multi-room houses, castles, temples, monumental landmarks, bridges, airship docks, **Multi-Level Dungeons & Mineshafts**, **Rural Estate & Farm Compounds**, **Engineering / Agricultural / Decor** structures, and entire terrain-following walled cities from English or Russian text prompts, noise seeds, or the built-in **88-structure catalog** across **14 Categories**. Full **English (default) & Russian** localization with an in-game **`Lang: EN` / `Язык: RU`** toggle button in the GUI header.
 
 ### Key Features
 
-- **Survival Fair-Play & Multiplayer Anti-Exploit (`v0.7.5`):**
-  - **1:1 Resource Deduction:** Consumes exact block/item requirements atomically from Main Inventory (`0..35`), Offhand (`40`), and optional Ender Chest (`0..26`); rolls back cleanly on any shortage and automatically substitutes deficit `grass_block` placements with player `dirt`.
-  - **Zero Free Loot or Ores:** Strips free container treasure tables, NPC/livestock spawning, lectern books, banner patterns, generated ores (`*_ore`, `ancient_debris`), spawners, barriers, portals, bedrock, and command blocks in Survival; protects existing world Bedrock, Obsidian, End Portal Frames, Ores, and storage containers.
-  - **Anti-Dupe Persistent Undo/Redo (`BGH2`):** Refunds and restores only untouched matching blocks (no mined-block duplication, preserves non-empty player containers) within the configurable time window; Survival Redo re-deducts required items cleanly. Backward compatible with `BGH1`.
-  - **Survival Readiness HUD & Config:** Live header mode badge (`CREATIVE` / `SURVIVAL ✓` / `SURVIVAL` / `NO SURV`), `BOM: XX%` readiness counter, `Missing: ON/OFF` shortage filter with green/red `Have / Need` indicators, Water Bucket check, `>MAX` cap warning, and auto-generated `config/building_generator.toml` with live `/buildgen reload` and `/buildgen status`.
+- **Client-Only Stealth Mode (`v0.8.0` — Invisible on Multiplayer Servers):**
+  - **Zero Server Detection:** Uses `side = "client"`, zero server hooks/channels, local chunk/biome reads (`level.client_biome`), and client-side commands (`/buildgen ...` via `RegisterClientCommands`, `Flow::Cancel`).
+  - **Local `PIN 3D` (`МАКЕТ 3D`) & 5-Step Undo/Redo + Reroll:** Lock procedural building & 2-point styled road/bridge holograms locally in any world without modifying server blocks; check real-time inventory readiness via `BOM: XX%` (`CLIENT • SURV ✓`) and `Colls: ON/OFF` before building by hand.
+- **Fair-Play Server Edition (`v0.7.5`, kept in version history):**
+  - **1:1 Resource Deduction & Anti-Dupe `BGH2` Undo/Redo:** Consumes exact items from Main Inventory, Offhand, and Ender Chest with atomic shortage rollback, claim/reach checks, zero free loot/ores/NPCs, and `config/building_generator.toml`.
 - **Structural Integrity & Navigation (`v0.7.1`, `v0.7.4`):** 6-connected BFS anti-floating cleanup across buildings/settlements/ruins, steep-slope foundation anchoring, spaced streetlamps, and guaranteed walkable upper-floor stairs, landings, and balcony passages.
 - **Interactive F8 GUI (4 Tabs) & 1-Second Hover Tooltips (`v0.7.3`):** Hovering over any functional button or category for 1 second displays a bilingual explanation tooltip (keeping material slots and block tiles uncluttered). Includes live translucent 3D hologram preview (`[H]` hide toggle, `Colls: ON/OFF`, cutaway slice `[`/`]`, `Move 3D`), Biome Auto-Style, 0–100% Wear/Ruin & Overgrowth sliders, 30-slot custom block lists (`MixMode`), Living Interiors 2.0, Smooth Radial Terrain Blending (`0..=10`), and Style-Tied 2-Point Road & Auto-Bridge Connector (`v0.7.2`, `[R]` width, `[/]` style).
-- **Commands:** `/buildgen`, `/buildgen status`, `/buildgen lang <en|ru>`, `/buildgen preset <name>`, `/buildgen generate <desc>`, `/buildgen size <w> <d> <h> <desc>`, `/buildgen road <x1> <z1> <x2> <z2> [width] [style]`, `/buildgen connect`, `/buildgen reroll`, `/buildgen undo`, `/buildgen redo`, `/buildgen reload`, `/buildgen help`.
+- **Commands:** `/buildgen [toggle]`, `/buildgen status`, `/buildgen lang <en|ru>`, `/buildgen preset <name|list>`, `/buildgen generate [desc]`, `/buildgen size <w> <d> <h>`, `/buildgen road [width]`, `/buildgen reroll`, `/buildgen undo`, `/buildgen redo`, `/buildgen clear`, `/buildgen help`.
 
 ### Permissions & Data
 
-- Respects `config/building_generator.toml` (`allow_survival_builds`, `creative_requires_op`, reach/bounds/volume limits, cooldowns, Adventure/Spectator denial, claim checks `player_may_build`/`player_may_use_item_at`, and `350 ms` network rate limiting).
-- Client favorites and language preference persist locally under `horizon-mod-data/building_generator/` (`favorites.txt`, `lang.txt`); server Undo/Redo (`BGH2`/`BGH1`) persists per world save under `<save>/horizon-mod-data/building_generator/`. Makes no external network requests.
+- `v0.8.0` runs strictly on the client without modifying server worlds or exchanging network payloads.
+- Client favorites and language preference persist locally under `horizon-mod-data/building_generator/` (`favorites.txt`, `lang.txt`). Makes no external network requests.
 """
 authors = ["Building Generator Contributors"]
 owners = ["scomicon"]
@@ -31,6 +33,14 @@ source = "https://github.com/scomicon/building-generator"
 icon = "icons/building_generator.png"
 categories = ["decoration", "utility", "worldgen"]
 tags = ["building", "architecture", "procedural", "generator", "builder", "worldedit", "creative", "survival"]
+
+[[versions]]
+version = "0.8.0"
+published = "2026-12-01"
+game = "26.3"
+file = "building_generator-0.8.0.hmod"
+sha256 = "29941b7f125ee64c0454e31385c25aac38377569edcccb9162a6bfa8d2ea4a38"
+changelog = "v0.8.0: Converted default release into pure Client-Only Stealth mode (side = \"client\", zero payload_handlers, zero server hooks) so multiplayer servers never detect or block joining; added local PIN 3D hologram pinning (building & 2-point styled Road/Auto-Bridge preview), 5-step local Undo/Redo + Reroll history, direct client biome detection (client_biome), client-side /buildgen commands (level = 0, Flow::Cancel), Survival BOM readiness indicators (CLIENT 3D / CLIENT • SURV), and extracted shared presets catalog (v0.7.5 server edition preserved in version history)."
 
 [[versions]]
 version = "0.7.5"
