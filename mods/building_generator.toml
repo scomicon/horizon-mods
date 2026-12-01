@@ -1,31 +1,27 @@
 id = "building_generator"
 kind = "native-mod"
 name = "Building Generator"
-summary = "Bilingual (EN/RU) procedural architecture mod: 3D hologram & Move 3D, Multi-Level Dungeons & Mineshafts, Estate Compounds, persistent disk Undo/Redo, Settlement 2.0, Living Interiors 2.0, smooth radial terrain blend, 2-point Road/Auto-Bridge connector, 73 themes, 88 presets."
+summary = "Bilingual (EN/RU) procedural architecture mod for Creative & Fair-Play Survival servers: 1:1 inventory/Ender Chest cost, anti-dupe BGH2 Undo/Redo, server TOML config, 4-tab F8 UI with 1s tooltips, live 3D hologram, Living Interiors 2.0, style-tied roads, 73 themes, 88 presets."
 description = """
-**Building Generator** is an MIT-licensed procedural architecture generator for **Horizon** (Minecraft: Java Edition `26.3`, Horizon Native Mod API `0.2`).
+**Building Generator** (`v0.7.5`) is an MIT-licensed procedural architecture generator for **Horizon** (Minecraft: Java Edition `26.3`, Horizon Native Mod API `0.2`) built for both **Creative Architects** and **Fair-Play Survival Multiplayer Servers**.
 
-Generate detailed multi-room houses, castles, temples, monumental landmarks, bridges, airship docks, **Multi-Level Dungeons & Mineshafts**, **Rural Estate & Farm Compounds**, and entire terrain-following walled cities from English or Russian text prompts, noise seeds, or the built-in 88-structure catalog (across 14 Categories). Full **English (default) & Russian** localization with an in-game **`Lang: EN` / `Язык: RU`** toggle button in the GUI header.
+Generate detailed multi-room houses, castles, temples, monumental landmarks, bridges, airship docks, **Multi-Level Dungeons & Mineshafts**, **Rural Estate & Farm Compounds**, **Engineering / Agricultural / Decor** structures, and entire terrain-following walled cities from English or Russian text prompts, noise seeds, or the built-in **88-structure catalog** across **14 Categories**. Full **English (default) & Russian** localization with an in-game **`Lang: EN` / `Язык: RU`** toggle button in the GUI header.
 
 ### Key Features
 
-- **Multi-Level Subterranean Dungeons & Mineshafts (`Dungeon`, `dungeon` / `mine` presets):** Carves 1–3 branching underground tiers (`y = -18..surface`) connected by walkable switchback stairs (`>= 3`-block headroom), surface gatehouses, corner libraries, armories, glow-moss cisterns, Dwarven lava foundry sanctums, and abandoned timbered mineshafts with minecart rails, ore veins, and curated loot chests.
-- **Estate & Farm Compounds (`Estate`, `estate` / `vineyard_estate` presets):** Full countryside homesteads featuring perimeter fencing + carriage gate, cobbled avenues, procedural Manor House, Timber Barn, Windmill (`>= 34x34`), irrigated crop fields (`farmland` + water channels + wheat/carrots/potatoes/beetroots + scarecrow), fenced livestock paddock with shelter & water cauldron, orchard trees, and terrain adaptation across all sizes (`7x7x5..96x96x48`).
-- **73 Structure Themes & 88 Presets (incl. Engineering, Agricultural & DecorArt):** Pantheon, Parthenon, Colosseum, Hanging Gardens, Ishtar Gate, Mosque Palace, Angkor Temple, Water Shrine, Sphinx, Bailey Castle, City Gatehouse, Monastery, Jousting Arena, Military Outpost, Star Fort, Apothecary, Bakery/Winery, Town Hall, Opera House, Museum, Bank Vault, Academy, Galleon Ship, Shipyard, Train Station with locomotive, Airship Dock, Hydroelectric Dam, Circus Big Top, Skyscraper, Steampunk Factory, Stadium, Bunker, Spaceport Rocket, Offshore Oil Rig, Mage Tower, Hobbit Hole, Mushroom Cottage, Subterranean Mausoleum, Dwarven Hall, Dragon Sanctuary, Stonehenge Portal, Viking Longhouse, Alpine Chalet, Desert Kasbah, 9 Bridge Archetypes, Venetian Floating Village (`FloatingVillage`), and **Settlement 2.0**.
-- **Settlement 2.0 Urban Districts:** Larger `settlement`/`town`/`city` footprints (`>= 60x60`) generate secondary ring avenues, smooth terrain-following roads (`<= 1` step/tile slope) with automatic wooden/stone river bridges, up to 12 balanced district lots, intentional central parks & fountain plazas, pocket biome trees, shoreline piers, and walkable fortified perimeter ramparts with corner bastions and arched gatehouses.
-- **Biome Auto-Style & Biome Palette Engine:** When Style is `Auto` and `Biome` sync is active, client and server inspect the live world biome (`building_generator:biome_query` / `biome_reply`) and adapt both architectural style and natural block palette to the surrounding biome (`cherry_grove`, `desert`, `badlands`, `snowy`, `jungle`, `swamp`, `pale_garden`, `taiga`, `savanna`, `deep_dark`, etc.).
-- **Universal Wear / Ruin & Overgrowth (`0–100%`):** Tab 2 sliders apply structural aging across all 61 themes, landmarks, bridges, colosseum, and settlements — masonry cracking, 4-stage copper oxidation, shattered panes, height-biased collapse with fallen rubble and indoor cobwebs, directional vines, biome-aware moss/flora, and heavy-overgrowth saplings (persisted in `favorites.txt` and `BG2` v4 share codes).
-- **Interactive GUI (`F8`) & Instant EN/RU Switch:**
-  - **Header Controls:** One-click `Lang: EN` / `Язык: RU` switch translating tabs, presets, material slots, BOM estimate, HUD overlays, BossBar, and `/buildgen` messages (saved locally to `lang.txt`), plus **`Blocks: N` / `Смета: N`** Material Estimate modal with block icons, stack formatting, door/bed item pairing, and clipboard export.
-  - **1. Size & Area:** custom footprints up to `96×96×48`, `-Y`/`+Y` elevation nudging, interactive world corner selection (`R` rotate entrance, `PgUp`/`PgDn` height), terrain skirt & stilt adaptation over water, **Air Only** mode (only replaces air blocks; saved in `favorites.txt` & `BG2:...` share codes), and live 3D hologram preview with vertical slicing (`[` / `]`).
-  - **2. Style & Noise + Preset Catalog:** category/style/roof overrides, live `Biome` auto-style toggle, `Wear %` / `Moss %` controls, 5 tri-state feature toggles, seed history, quick navigation (`◀` / `▶`), and a dedicated searchable 76-preset Catalog browser (supports both EN and RU queries).
-  - **3. Materials (30 Architectural Slots):** scrollable inspector with multi-block ordered slot lists, 4 procedural mixing modes (`Patches`, `Scatter`, `Stripes`, `Checker`), and a searchable block picker (`Rec.` / `All` world blocks).
-- **Commands:** `/buildgen`, `/buildgen preset <name>`, `/buildgen generate <description>`, `/buildgen size <w> <d> <h> <description>`, `/buildgen reroll`, `/buildgen undo`, `/buildgen redo` (up to 5 steps), `/buildgen lang <en|ru>`, `/buildgen help`.
+- **Survival Fair-Play & Multiplayer Anti-Exploit (`v0.7.5`):**
+  - **1:1 Resource Deduction:** Consumes exact block/item requirements atomically from Main Inventory (`0..35`), Offhand (`40`), and optional Ender Chest (`0..26`); rolls back cleanly on any shortage and automatically substitutes deficit `grass_block` placements with player `dirt`.
+  - **Zero Free Loot or Ores:** Strips free container treasure tables, NPC/livestock spawning, lectern books, banner patterns, generated ores (`*_ore`, `ancient_debris`), spawners, barriers, portals, bedrock, and command blocks in Survival; protects existing world Bedrock, Obsidian, End Portal Frames, Ores, and storage containers.
+  - **Anti-Dupe Persistent Undo/Redo (`BGH2`):** Refunds and restores only untouched matching blocks (no mined-block duplication, preserves non-empty player containers) within the configurable time window; Survival Redo re-deducts required items cleanly. Backward compatible with `BGH1`.
+  - **Survival Readiness HUD & Config:** Live header mode badge (`CREATIVE` / `SURVIVAL ✓` / `SURVIVAL` / `NO SURV`), `BOM: XX%` readiness counter, `Missing: ON/OFF` shortage filter with green/red `Have / Need` indicators, Water Bucket check, `>MAX` cap warning, and auto-generated `config/building_generator.toml` with live `/buildgen reload` and `/buildgen status`.
+- **Structural Integrity & Navigation (`v0.7.1`, `v0.7.4`):** 6-connected BFS anti-floating cleanup across buildings/settlements/ruins, steep-slope foundation anchoring, spaced streetlamps, and guaranteed walkable upper-floor stairs, landings, and balcony passages.
+- **Interactive F8 GUI (4 Tabs) & 1-Second Hover Tooltips (`v0.7.3`):** Hovering over any functional button or category for 1 second displays a bilingual explanation tooltip (keeping material slots and block tiles uncluttered). Includes live translucent 3D hologram preview (`[H]` hide toggle, `Colls: ON/OFF`, cutaway slice `[`/`]`, `Move 3D`), Biome Auto-Style, 0–100% Wear/Ruin & Overgrowth sliders, 30-slot custom block lists (`MixMode`), Living Interiors 2.0, Smooth Radial Terrain Blending (`0..=10`), and Style-Tied 2-Point Road & Auto-Bridge Connector (`v0.7.2`, `[R]` width, `[/]` style).
+- **Commands:** `/buildgen`, `/buildgen status`, `/buildgen lang <en|ru>`, `/buildgen preset <name>`, `/buildgen generate <desc>`, `/buildgen size <w> <d> <h> <desc>`, `/buildgen road <x1> <z1> <x2> <z2> [width] [style]`, `/buildgen connect`, `/buildgen reroll`, `/buildgen undo`, `/buildgen redo`, `/buildgen reload`, `/buildgen help`.
 
 ### Permissions & Data
 
-- **OP Level 2+ Enforced:** All build, preset, generate, size, reroll, undo, and redo commands and network payloads require operator permission level 2+; server-side bounds sanitization and `350 ms` per-player network rate limiting protect multiplayer servers (`lang` and `help` remain available to all players).
-- Client favorites and language preference are written locally only to `horizon-mod-data/building_generator/favorites.txt` and `lang.txt`; server Undo/Redo snapshots (`BGH1` compact column-RLE with canonical block-state names) persist per world save under `<save>/horizon-mod-data/building_generator/` so rollback history survives restarts and isolates across worlds. Makes no external network requests.
+- Respects `config/building_generator.toml` (`allow_survival_builds`, `creative_requires_op`, reach/bounds/volume limits, cooldowns, Adventure/Spectator denial, claim checks `player_may_build`/`player_may_use_item_at`, and `350 ms` network rate limiting).
+- Client favorites and language preference persist locally under `horizon-mod-data/building_generator/` (`favorites.txt`, `lang.txt`); server Undo/Redo (`BGH2`/`BGH1`) persists per world save under `<save>/horizon-mod-data/building_generator/`. Makes no external network requests.
 """
 authors = ["Building Generator Contributors"]
 owners = ["scomicon"]
@@ -34,7 +30,15 @@ license = "MIT"
 source = "https://github.com/scomicon/building-generator"
 icon = "icons/building_generator.png"
 categories = ["decoration", "utility", "worldgen"]
-tags = ["building", "architecture", "procedural", "generator", "builder", "worldedit", "creative"]
+tags = ["building", "architecture", "procedural", "generator", "builder", "worldedit", "creative", "survival"]
+
+[[versions]]
+version = "0.7.5"
+published = "2026-12-01"
+game = "26.3"
+file = "building_generator-0.7.5.hmod"
+sha256 = "29ab2bcb2a8c4bd130d10e86afcab9577b159d77c7692cca2a6552887ec737d0"
+changelog = "v0.7.5: Added Fair-Play Survival mode (1:1 atomic inventory + Ender Chest consumption, deficit grass_block -> dirt fallback, zero free loot/ores/NPCs, claim/reach/volume guards, anti-dupe BGH2 Undo/Redo), auto-generated config/building_generator.toml with /buildgen status & /buildgen reload, live F8 Survival readiness BOM (CREATIVE / SURVIVAL badge, BOM: XX%, Missing: ON/OFF, Have/Need indicators, Water Bucket & >MAX cap check), and updated README, manifests, and localization info."
 
 [[versions]]
 version = "0.7.4"
